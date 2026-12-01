@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro diciembre</title>
+<meta name="theme-color" content="#11152f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Sansita:wght@400;700;800&family=Sansita+Swashed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#11152f;
+  --cal:#efe3cc;
+  --luz:#ffd27a;
+  --tinta:#2a1a12;
+  --pluma:#1f3d8f;
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 1.3 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche)}
+body{
+  min-height:100vh;
+  font-family:'Sansita',system-ui,sans-serif;
+  color:var(--cal);
+  background:linear-gradient(180deg,#0e1230 0%,#161b44 40%,#252c5c 100%);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:60;pointer-events:none;
+  background-image:var(--grano);opacity:.4;
+}
+#cielo{position:absolute;top:0;left:0;width:1px;height:1px;border-radius:50%;pointer-events:none;z-index:0}
+
+/* ---------- cabecera ---------- */
+.cabecera{position:relative;z-index:1;text-align:center;padding:0 20px 34px}
+.picado{margin:0 -20px 6px;height:110px}
+.picado svg{display:block}
+.titulo{
+  font-family:'Sansita Swashed','Sansita',serif;font-weight:800;
+  font-size:clamp(54px,14vw,106px);line-height:.92;letter-spacing:-.01em;
+  color:var(--luz);
+  text-shadow:.045em .05em 0 #c8407a;
+}
+.intro{max-width:30em;margin:18px auto 0;font-size:18px;line-height:1.5;color:#e4d6bd;text-wrap:balance}
+.estado{font-family:'Caveat',cursive;font-weight:700;font-size:27px;color:var(--luz);margin-top:10px;min-height:1.3em}
+
+/* ---------- la pila de regalos ---------- */
+main{position:relative;z-index:1;overflow-x:hidden;overflow-x:clip}
+.monton{max-width:780px;margin:0 auto;padding:0 18px}
+.pila{
+  display:grid;gap:6px;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(6,118px);
+  grid-template-areas:
+    "d7  d15 d15 d2  d11 d21"
+    "d7  d4  d18 d2  d11 d9"
+    "d13 d1  d18 d24 d24 d20"
+    "d16 d6  d23 d24 d24 d10"
+    "d16 d3  d17 d17 d12 d22"
+    "d5  d5  d14 d19 d8  d22";
+}
+.petate{
+  position:relative;height:38px;margin:0 -16px;
+  background:
+    linear-gradient(180deg,transparent 0 6px,#b8323a 6px 9px,transparent 9px 12px,#2f7f63 12px 15px,transparent 15px),
+    repeating-linear-gradient(45deg,rgba(110,70,25,.38) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(-45deg,rgba(255,240,200,.2) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#d1aa66,#a57c40);
+  clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%);
+}
+
+.regalo{
+  position:relative;
+  appearance:none;-webkit-appearance:none;border:0;padding:0;background:none;
+  font:inherit;color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  --cinta:12px;
+}
+.regalo.t-w,.regalo.t-t{--cinta:14px}
+.regalo.t-b{--cinta:22px}
+.regalo:focus{outline:none}
+.regalo:focus-visible .caja{outline:3px dashed var(--luz);outline-offset:4px}
+.regalo.abriendo{z-index:5}
+
+.caja{
+  position:absolute;left:var(--l,3%);right:var(--r,3%);top:var(--t,0);bottom:0;
+  --tapa:min(24%,30px);
+  transform-origin:50% 100%;
+}
+
+/* envoltura */
+.papel{
+  position:absolute;z-index:2;top:calc(var(--tapa) - 2px);bottom:0;width:50%;
+  background:linear-gradient(180deg,transparent 45%,rgba(10,12,40,.28)),var(--papel);
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+.papel.izq{left:0;transform-origin:0 100%}
+.papel.der{right:0;transform-origin:100% 100%}
+.papel.izq::after,.papel.der::after{content:'';position:absolute;inset:0;pointer-events:none}
+.papel.izq::after{background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 35%)}
+.papel.der::after{background:linear-gradient(-90deg,rgba(0,0,0,.24),transparent 35%)}
+.cv,.ch{position:absolute;z-index:1;background:var(--liston-bg,var(--liston))}
+.papel.izq .cv{top:0;bottom:0;right:0;width:calc(var(--cinta) / 2);box-shadow:inset 1px 0 0 rgba(0,0,0,.2)}
+.papel.der .cv{top:0;bottom:0;left:0;width:calc(var(--cinta) / 2);box-shadow:inset -1px 0 0 rgba(0,0,0,.24)}
+.ch{left:0;right:0;top:44%;height:var(--cinta);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.22)}
+.tapa{
+  position:absolute;z-index:4;top:0;left:-3px;right:-3px;height:var(--tapa);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.1)),var(--papel);
+  border-radius:2px;
+  box-shadow:0 2px 0 rgba(0,0,0,.3);
+  transform-origin:50% 100%;
+}
+.tapa .cv{top:0;bottom:0;left:50%;width:var(--cinta);transform:translateX(-50%);box-shadow:inset 1px 0 0 rgba(0,0,0,.2),inset -1px 0 0 rgba(0,0,0,.2)}
+.mono{
+  position:absolute;z-index:2;left:50%;top:50%;
+  width:clamp(30px,56%,62px);height:auto;transform:translate(-50%,-50%);overflow:visible;
+}
+.t-w .mono{width:clamp(34px,36%,70px)}
+.t-b .mono{width:clamp(66px,46%,118px)}
+.mono .lazo{fill:var(--liston);stroke:rgba(0,0,0,.3);stroke-width:.7}
+.mono .hueco-lazo{fill:rgba(0,0,0,.24)}
+.mono .brillo{fill:rgba(255,255,255,.22)}
+
+/* etiqueta con el número */
+.etiqueta{
+  position:absolute;z-index:7;bottom:9%;left:var(--el,8%);
+  transform:rotate(var(--eg,-8deg));transform-origin:0 50%;
+  pointer-events:none;
+}
+.etiqueta::before{
+  content:'';position:absolute;left:6px;bottom:50%;width:1.3px;height:18px;
+  background:rgba(245,234,212,.9);transform-origin:50% 100%;transform:rotate(24deg);
+}
+.etiqueta b{
+  position:relative;display:block;
+  padding:4px 8px 4px 14px;
+  font:800 14px/1 'Sansita',sans-serif;color:#3a2116;
+  background:radial-gradient(circle at 7px 50%,#3b2a20 0 1.7px,transparent 2.2px),#f4ecd9;
+  clip-path:polygon(5px 0,100% 0,100% 100%,5px 100%,0 50%);
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));
+}
+.t-b .etiqueta b{font-size:19px;padding:5px 11px 5px 17px}
+
+/* luz que se escapa: ya se puede abrir */
+.grieta{
+  position:absolute;z-index:3;left:4%;right:4%;top:calc(var(--tapa) + 2px);height:2px;border-radius:2px;
+  background:#ffe6a8;
+  box-shadow:0 0 6px 2px rgba(255,196,90,.85),0 0 18px 5px rgba(255,170,60,.35);
+  opacity:0;transition:opacity .3s;
+}
+.regalo.lista:not(.abierta) .grieta{opacity:1}
+.regalo.hoy:not(.abierta) .grieta{animation:titila 2.8s infinite}
+.regalo.hoy:not(.abierta) .caja{animation:meneo 4.2s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:1}17%{opacity:.5}21%{opacity:.95}46%{opacity:.68}52%{opacity:1}75%{opacity:.55}80%{opacity:.92}}
+@keyframes meneo{0%,78%,100%{transform:none}82%{transform:rotate(-2.2deg)}86%{transform:rotate(2deg)}90%{transform:rotate(-1.4deg)}94%{transform:rotate(.8deg)}}
+
+/* adentro */
+.dentro{
+  position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:2px;
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 64%,rgba(255,222,140,.95),rgba(255,170,70,.35) 55%,transparent 76%),
+    linear-gradient(180deg,#6f4a28,#a2743f 60%,#b88850);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 26px 3px rgba(255,178,80,.32);
+  opacity:0;transition:opacity .45s ease .25s;
+}
+.dentro::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.3) 0 6%,transparent 6% 94%,rgba(0,0,0,.3) 94%);
+}
+.regalo.abierta .dentro{opacity:1}
+.seda{position:absolute;z-index:1;left:-4%;width:108%;bottom:13%;height:36%}
+.seda .s1{fill:var(--s1)} .seda .s2{fill:var(--s2)} .seda .s3{fill:var(--s3)}
+.dentro .dib{position:absolute;z-index:2;left:50%;bottom:15%;height:58%;width:auto;aspect-ratio:1;max-width:76%;transform:translateX(-50%)}
+.t-b .dentro .dib{height:50%}
+.labio{
+  position:absolute;z-index:3;left:0;right:0;bottom:0;height:20%;min-height:12px;
+  background:linear-gradient(180deg,#d7aa6c,#b98a52);
+  box-shadow:0 -2px 5px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,240,210,.55);
+}
+.dentro .dib path,.loteria .dib path{stroke:var(--tinta);stroke-width:1.4;stroke-linejoin:round}
+.dentro .dib .a,.loteria .dib .a{fill:var(--la,#c8323e)}
+.dentro .dib .b,.loteria .dib .b{fill:var(--lb,#f6efdf)}
+.dentro .dib .c,.loteria .dib .c{fill:var(--lc,#2a1a12)}
+.dentro .dib .s,.loteria .dib .s{fill:none;stroke-width:2.2;stroke-linecap:round}
+
+/* desenvolver */
+.tapa,.papel{
+  transition:transform .85s cubic-bezier(.3,.7,.3,1),opacity .4s ease,visibility 0s linear .95s;
+}
+.tapa{transition-delay:0s,.3s,.95s}
+.papel{transition-delay:.12s,.45s,.95s}
+.regalo.abierta:not(.abriendo) .tapa,.regalo.abierta:not(.abriendo) .papel,.regalo.abierta:not(.abriendo) .grieta{display:none}
+.regalo.abierta .tapa{transform:translate(16%,-130%) rotate(20deg);opacity:0;visibility:hidden}
+.regalo.abierta .papel.izq{transform:translate(-40%,16%) rotate(-26deg);opacity:0;visibility:hidden}
+.regalo.abierta .papel.der{transform:translate(40%,16%) rotate(26deg);opacity:0;visibility:hidden}
+@media (hover:hover){
+  .regalo.lista:not(.abierta):hover .tapa{transform:translateY(-6px) rotate(-2deg);transition-delay:0s}
+}
+.regalo.nop .caja{animation:sacude .42s}
+@keyframes sacude{20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
+.sin-anim .tapa,.sin-anim .papel,.sin-anim .dentro{transition:none!important}
+
+/* la pila en lo alto: solo en pantalla ancha */
+@media (min-width:621px){
+  .regalo[data-dia="11"]{--t:20%}
+  .regalo[data-dia="21"]{--t:14%}
+}
+@media (max-width:620px){
+  .cabecera{padding-bottom:26px}
+  .intro{font-size:17px}
+  .monton{padding:0 14px}
+  .pila{
+    gap:5px;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(9,clamp(76px,21.5vw,112px));
+    grid-template-areas:
+      "d7  d15 d15 d2"
+      "d7  d4  d21 d2"
+      "d13 d1  d18 d11"
+      "d24 d24 d18 d11"
+      "d24 d24 d9  d20"
+      "d16 d6  d23 d10"
+      "d16 d3  d17 d17"
+      "d5  d5  d12 d22"
+      "d14 d19 d8  d22";
+  }
+  .regalo{--cinta:10px}
+  .regalo.t-w,.regalo.t-t{--cinta:12px}
+  .regalo.t-b{--cinta:18px}
+  .etiqueta b{font-size:13px;padding:3px 7px 3px 13px}
+  .t-b .etiqueta b{font-size:17px}
+}
+
+/* ---------- pie ---------- */
+.pie{position:relative;z-index:1;text-align:center;padding:30px 20px calc(40px + env(safe-area-inset-bottom));color:#b9ae9c;font-size:15px}
+.pie .prueba{margin:10px auto 0;max-width:30em;color:var(--luz)}
+.pie .prueba[hidden]{display:none}
+
+/* ---------- lo que había dentro ---------- */
+.velo{
+  position:fixed;inset:0;z-index:40;
+  display:flex;flex-direction:column;align-items:center;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:28px 18px calc(24px + env(safe-area-inset-bottom));
+  background:rgba(8,10,26,.76);
+  opacity:0;transition:opacity .3s ease;
+}
+.velo[hidden]{display:none}
+.velo.visible{opacity:1}
+.velo-dentro{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pieza{
+  width:min(420px,100%);
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.5));
+  transform:translateY(22px) rotate(var(--giro,0deg)) scale(.97);opacity:0;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
+}
+.velo.visible .pieza{transform:rotate(var(--giro,0deg));opacity:1}
+.cerrar{
+  appearance:none;-webkit-appearance:none;border:0;background:none;cursor:pointer;
+  color:var(--cal);font:700 17px 'Sansita',sans-serif;padding:10px 18px;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;
+}
+.cerrar:focus-visible{outline:2px dashed var(--luz);outline-offset:2px}
+
+/* hoja de cuaderno de cuadro chico */
+.cuaderno{
+  background-color:#fbfaf4;
+  background-image:
+    linear-gradient(rgba(64,104,170,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,104,170,.18) 1px,transparent 1px);
+  background-size:18px 18px;
+  padding:48px 26px 26px 28px;
+  font-family:'Caveat',cursive;color:var(--pluma);
+  -webkit-mask:radial-gradient(circle 4.5px at 13px 22px,transparent 4.2px,#000 5px) 0 0/26px 100% repeat-x;
+          mask:radial-gradient(circle 4.5px at 13px 22px,transparent 4.2px,#000 5px) 0 0/26px 100% repeat-x;
+}
+.cuaderno .fecha{text-align:right;font-size:21px;line-height:36px;font-weight:500}
+.cuaderno .texto{font-size:29px;line-height:36px;font-weight:500;margin-top:4px;text-wrap:pretty}
+.cuaderno .firma{text-align:right;font-size:29px;line-height:36px;font-weight:700;margin-top:8px}
+.cuaderno .rojo{
+  display:inline-block;color:#c4302a;font-size:30px;line-height:36px;font-weight:700;margin-top:4px;
+  text-decoration:underline double #c4302a;text-decoration-thickness:1.4px;text-underline-offset:5px;
+}
+.cuaderno .respuesta{color:#77736c;font-size:25px;line-height:36px;margin-top:14px;display:flex;gap:8px;align-items:baseline}
+.cuaderno .respuesta span{flex:1;border-bottom:1.5px solid #9a968e;transform:rotate(-.6deg)}
+.cuaderno .lapiz{color:#77736c;font-size:22px;line-height:36px}
+
+/* boleto */
+.boleto{
+  display:flex;background:#f4c3d1;color:#8c1b4c;border-radius:3px;
+  box-shadow:inset 0 0 0 7px #f4c3d1,inset 0 0 0 8.5px #8c1b4c;
+}
+.boleto-cuerpo{flex:1;min-width:0;padding:24px 16px 24px 24px}
+.boleto .b-titulo{font:800 30px/1.05 'Sansita Swashed','Sansita',serif}
+.boleto .b-sub{font:400 15px/1.3 'Sansita',sans-serif;margin-top:4px}
+.boleto .b-campo{
+  display:flex;align-items:baseline;gap:8px;margin-top:14px;
+  font:700 15px 'Sansita',sans-serif;border-bottom:1.5px solid rgba(140,27,76,.5);
+}
+.boleto .mano{font:500 25px/1.2 'Caveat',cursive;color:#28306c}
+.boleto .b-texto{font:500 26px/1.25 'Caveat',cursive;color:#28306c;margin-top:10px;text-wrap:pretty}
+.boleto-talon{
+  width:72px;flex:none;border-left:2px dashed rgba(140,27,76,.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:700 14px 'Sansita',sans-serif;
+}
+.boleto-talon b{font:800 34px/1 'Sansita',sans-serif}
+
+/* carta de lotería */
+.loteria{width:min(318px,100%);margin:0 auto;background:#f3ead4;padding:12px 12px 16px;border-radius:7px}
+.l-marco{position:relative;border:3px solid #1d1b1b;border-radius:4px;background:var(--fondo);overflow:hidden}
+.l-num{position:absolute;top:7px;left:10px;font:800 30px/1 'Sansita',sans-serif;color:var(--numc,#1d1b1b)}
+.l-dibujo{padding:36px 34px 16px}
+.l-dibujo .dib{display:block;width:100%;height:auto;aspect-ratio:1}
+.l-nombre{background:#f3ead4;border-top:3px solid #1d1b1b;text-align:center;font:800 29px/1.1 'Sansita Swashed','Sansita',serif;color:#1d1b1b;padding:7px 4px 9px}
+.l-vale{font:500 25px/1.25 'Caveat',cursive;color:#2a2320;text-align:center;padding:14px 8px 0;text-wrap:pretty}
+.loteria .dib path{stroke:#1d1b1b;stroke-width:1.3}
+
+/* la última carta */
+.carta-envoltura{position:relative}
+.carta-final{background:#f7efdc;color:#3a2a1e;padding:40px 30px 30px;font:500 27px/1.3 'Caveat',cursive}
+.carta-final p+p{margin-top:12px}
+.carta-final .fecha{font-size:22px;color:#7a5a3c}
+.carta-final .firma{text-align:right;font-weight:700}
+.carta-final .pd{font-size:23px;color:#7a5a3c;margin-top:20px}
+.carta-envoltura .flor{position:absolute;z-index:2;width:104px;top:-34px;right:-20px;transform:rotate(16deg)}
+.flor path{stroke:rgba(60,10,10,.35);stroke-width:.6}
+.flor .a{fill:#c3263a}
+.flor .c{fill:#2f6b45}
+.flor .b{fill:#f2c14e}
+
+/* avisos */
+.aviso{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:45;
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  background:#f3e7cf;color:#3a2116;font:700 16px/1.3 'Sansita',sans-serif;
+  padding:11px 18px;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);
+  width:max-content;max-width:calc(100vw - 32px);text-align:center;
+  transition:opacity .3s,transform .3s;
+}
+.aviso.visible{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
+
+.confeti{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden}
+.confeti i{position:absolute;top:-24px;width:9px;height:13px;animation:caer var(--d) linear var(--r) forwards}
+@keyframes caer{to{transform:translate(var(--x),112vh) rotate(var(--g))}}
+
+@media (prefers-reduced-motion:reduce){
+  .tapa,.papel,.dentro,.pieza,.velo{transition-duration:.01s!important;transition-delay:0s!important}
+  .regalo.hoy:not(.abierta) .grieta,.regalo.hoy:not(.abierta) .caja,.regalo.nop .caja{animation:none}
+  .confeti{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+
+<header class="cabecera">
+  <div class="picado" id="picado" aria-hidden="true"></div>
+  <h1 class="titulo">Nuestro diciembre</h1>
+  <p class="intro">Abre un regalo cada noche, del&nbsp;1 al&nbsp;24. Si se le escapa un poco de luz por la tapa, ya se puede abrir.</p>
+  <p class="estado" id="estado" aria-live="polite"></p>
+</header>
+
+<main>
+  <div class="monton">
+    <div class="pila" id="pila"></div>
+    <div class="petate" aria-hidden="true"></div>
+  </div>
+</main>
+
+<footer class="pie">
+  <p>Hecho a mano por <span id="firma-pie"></span>, para ti.</p>
+  <p class="prueba" id="aviso-prueba" hidden>Estás en modo prueba: todos los regalos abren y no se guarda nada. Quita <b>?probar</b> de la dirección para verlo como lo verá ella.</p>
+</footer>
+
+<div class="velo" id="velo" hidden>
+  <div class="velo-dentro">
+    <div class="pieza" id="pieza" role="dialog" aria-modal="true" aria-label="Lo que había dentro del regalo"></div>
+    <button class="cerrar" id="cerrar" type="button">Cerrar</button>
+  </div>
+</div>
+<div class="confeti" id="confeti" aria-hidden="true"></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   EDITA AQUÍ
+   ===================================================================== */
+const CONFIG = {
+  firma: 'Abner',
+  para: 'mi amor',          // cómo le dices; aparece en la última carta
+  lugar: 'Pachuca, Hgo.',   // va en la fecha de las notas ("Pachuca, Hgo., a 3 de diciembre…"); pon '' para quitarlo
+  anio: 2026,
+};
+
+/* Un mensaje por día, en orden del 1 al 24.
+   tipo:
+     'nota'      → hoja de cuaderno
+     'pregunta'  → hoja de cuaderno con título en rojo
+     'plan'      → boleto para dos
+     'vale'      → carta de lotería. 'carta' es el nombre que lleva abajo y
+                   'dibujo' puede ser: taza, corazon, sol, corona, luna, vela,
+                   estrella, campana, esfera, arbol, sobre, pinata, nochebuena
+     'carta'     → la del 24: varios párrafos y una posdata
+   Cambia lo que quieras. Lo que más se nota es lo que solo ustedes entienden:
+   apodos, chistes internos, lugares, fechas. */
+const DIAS = [
+  /* 1 */  { tipo: 'nota', texto: 'Este es el primer regalito. Van a ser 24, uno por noche, y cada uno trae algo que te quería decir o dar. Solo una regla: no se vale espiar los de mañana.' },
+  /* 2 */  { tipo: 'vale', carta: 'La taza', dibujo: 'taza', texto: 'Vale por un chocolate caliente (o ponche, tú escoges), hecho por mí.' },
+  /* 3 */  { tipo: 'pregunta', texto: '¿Qué fue lo primero que pensaste de mí cuando me conociste? Quiero la versión honesta, aunque dé pena.' },
+  /* 4 */  { tipo: 'nota', texto: 'Me encanta tu risa. No la educada: la otra, la que se te sale cuando algo de verdad te da risa y ya no puedes parar.' },
+  /* 5 */  { tipo: 'plan', texto: 'Noche de película navideña. Tú escoges cuál; yo llevo las palomitas y la cobija.' },
+  /* 6 */  { tipo: 'vale', carta: 'El corazón', dibujo: 'corazon', texto: 'Vale por un masaje de 15 minutos (que seguro se vuelven 20).' },
+  /* 7 */  { tipo: 'nota', texto: 'Gracias por tenerme paciencia cuando ando estresado con la escuela. No siempre te lo digo, pero lo noto, y lo valoro muchísimo.' },
+  /* 8 */  { tipo: 'pregunta', texto: 'Si mañana pudiéramos irnos a donde fuera, sin pensar en dinero ni en tiempo, ¿a dónde nos vamos?' },
+  /* 9 */  { tipo: 'nota', texto: 'Cosas que me gustan de ti, parte uno: cómo me cuentas tu día con todo y detalles, aunque digas que no es nada interesante. A mí sí me lo parece.' },
+  /* 10 */ { tipo: 'vale', carta: 'El sol', dibujo: 'sol', texto: 'Vale por un desayuno sorpresa. Puede que no quede de restaurante, pero va con todo.' },
+  /* 11 */ { tipo: 'plan', texto: 'Hoy te invito un café, o un champurrado si hace mucho frío. Tú escoges el lugar.' },
+  /* 12 */ { tipo: 'nota', texto: 'Ya vamos casi a la mitad. Solo quería decirte que me la estoy pasando muy bonito haciendo esto para ti.' },
+  /* 13 */ { tipo: 'pregunta', texto: '¿Cuál fue tu momento favorito de este año? Yo ya tengo el mío. Te lo cuento si me cuentas el tuyo.' },
+  /* 14 */ { tipo: 'vale', carta: 'La corona', dibujo: 'corona', texto: 'Vale por ganar una discusión, la que tú quieras. Solo hay uno: úsalo con cuidado.' },
+  /* 15 */ { tipo: 'nota', texto: 'Cosas que me gustan de ti, parte dos: que me haces querer ser mejor persona sin pedírmelo nunca.' },
+  /* 16 */ { tipo: 'plan', texto: 'Hoy empiezan las posadas. Vamos a una, o hacemos la nuestra: tú, yo, ponche y una piñata chiquita.' },
+  /* 17 */ { tipo: 'nota', texto: 'Hoy escucha nuestra canción y piensa en mí un ratito. Si todavía no tenemos una, hoy la escogemos juntos.' },
+  /* 18 */ { tipo: 'vale', carta: 'La luna', dibujo: 'luna', texto: 'Vale por una cita sorpresa. Yo planeo todo; tú nomás te arreglas y llegas.' },
+  /* 19 */ { tipo: 'pregunta', texto: '¿Qué tradición te gustaría que tuviéramos tú y yo cada diciembre? Esta puede contar como una.' },
+  /* 20 */ { tipo: 'nota', texto: 'Ya casi es Navidad, y lo que más quería este año ya lo tengo. Sí, eres tú. Ya sé que estuvo cursi; déjame.' },
+  /* 21 */ { tipo: 'vale', carta: 'La vela', dibujo: 'vela', texto: 'Vale por una tarde entera sin celulares, solo tú y yo. Yo apago el mío primero.' },
+  /* 22 */ { tipo: 'plan', texto: 'Hoy salimos a ver los adornos y las luces. Abrígate bien, que hace frío.' },
+  /* 23 */ { tipo: 'nota', texto: 'Mañana es Nochebuena. Gracias por este año: por tu paciencia, por tus abrazos y por quedarte.' },
+  /* 24 */ { tipo: 'carta',
+           parrafos: [
+             'Llegaste al último regalo.',
+             'Esto fue mi manera de decirte, veinticuatro noches seguidas, cuánto te quiero. Y aun así me quedé corto.',
+             'Gracias por este año, por los días buenos y por los no tan buenos, que contigo se hicieron más fáciles.',
+             'Feliz Navidad, {para}.',
+           ],
+           posdata: 'P. D. Esta no es la última sorpresa. Búscame.' },
+];
+/* ===================================================================== */
+
+
+/* Cómo se ve cada regalo: [papel, color de fondo, color del dibujo, listón, listón cruzado, qué trae adentro] */
+const REGALOS = {
+  1: ['puntos',   '#e2a93c','#f6eedd','#c8323e',1,'estrella'],
+  2: ['rayas',    '#c94a7e','#f3e6d0','#e9b43c',0,'taza'],
+  3: ['estrellas','#2f8e98','#f3c24a','#f3ead8',1,'campana'],
+  4: ['cuadros',  '#f1e6d0','#2f8e98','#e5427f',0,'nochebuena'],
+  5: ['zigzag',   '#e2a93c','#d66b39','#2d4f9a',1,'arbol'],
+  6: ['puntos',   '#2f7f63','#e9483f','#e9b43c',0,'corazon'],
+  7: ['estrellas','#2d4f9a','#f3ead8','#e9b43c',1,'esfera'],
+  8: ['rayas',    '#f3ead8','#c8323e','#2f7f63',0,'sobre'],
+  9: ['cordel',   '#c2955c','#f6eedd','#c8323e',1,'vela'],
+  10:['rombos',   '#e2a93c','#c94a7e','#2f7f63',0,'sol'],
+  11:['rayas',    '#2f7f63','#8fc9ab','#e9b43c',1,'taza'],
+  12:['puntos',   '#c94a7e','#f3e6d0','#2d4f9a',1,'estrella'],
+  13:['cuadros',  '#f3e6d0','#c94a7e','#2f7f63',0,'campana'],
+  14:['puntos',   '#2d4f9a','#e9b43c','#e5427f',1,'corona'],
+  15:['estrellas','#c2955c','#f6eedd','#c8323e',0,'nochebuena'],
+  16:['zigzag',   '#d66b39','#f2c14e','#2f7f63',1,'pinata'],
+  17:['cuadros',  '#2f7f63','#103d2c','#c8323e',0,'corazon'],
+  18:['estrellas','#6f4a9c','#f2c14e','#f3ead8',1,'luna'],
+  19:['puntos',   '#d66b39','#f6eedd','#2d4f9a',0,'sobre'],
+  20:['rayas',    '#2d4f9a','#2f8e98','#f3ead8',1,'esfera'],
+  21:['rombos',   '#d66b39','#f6eedd','#e9b43c',1,'vela'],
+  22:['rayas',    '#6f4a9c','#c94a7e','#e9b43c',0,'arbol'],
+  23:['estrellas','#c94a7e','#f2c14e','#2f7f63',1,'luna'],
+  24:['dorado',   '#9e1f2c','#e9b43c','#e9b43c',1,'estrella'],
+};
+const TAM = {7:'t',2:'t',11:'t',18:'t',16:'t',22:'t',15:'w',17:'w',5:'w',24:'b'};
+const TOPE = {7:16, 15:10, 2:6};
+const PALETA = {
+  estrella:  {la:'#f2c14e'},
+  taza:      {la:'#c94a7e', lb:'#7a3a1c'},
+  campana:   {la:'#e9b43c', lc:'#c8323e'},
+  nochebuena:{la:'#c3263a', lb:'#f2c14e', lc:'#2f6b45'},
+  arbol:     {la:'#2f7f63', lb:'#f2c14e', lc:'#7a4a26'},
+  corazon:   {la:'#c8323e'},
+  esfera:    {la:'#2d6aa8', lb:'#f3dfa0', lc:'#d9a43a'},
+  sobre:     {la:'#f4ead6', lb:'#c8323e', lc:'#e3d3b4'},
+  vela:      {la:'#f4ead6', lb:'#f39b2b', lc:'#c8a24a'},
+  sol:       {la:'#f4c242', lc:'#e2702f'},
+  corona:    {la:'#e9b43c', lb:'#2e7ca3', lc:'#c8323e'},
+  luna:      {la:'#f3dfa0', lc:'#f3dfa0'},
+  pinata:    {la:'#e5427f', lb:'#f3b63b'},
+  regalo:    {la:'#2f8e98', lb:'#f3ead8', lc:'#c8323e'},
+};
+const FONDOS = {
+  taza:'#a9cfc8', corazon:'#f2d27a', sol:'#8fb0dc', corona:'#d6a0b8', luna:'#2d3f7c', vela:'#9fc49a',
+  estrella:'#2d3f7c', campana:'#9fc49a', esfera:'#f2d27a', arbol:'#d6a0b8', sobre:'#8fb0dc', pinata:'#a9cfc8', nochebuena:'#f2d27a',
+};
+const OSCUROS = ['luna','estrella'];
+const SEDAS = ['#36a9b8','#e5427f','#f3b63b','#8a5bc2','#35a77b','#f07a38'];
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function azar(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const circ = (x,y,r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const poli = pts => 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+const polar = (cx,cy,r,g) => [cx + r*Math.cos(g*Math.PI/180), cy + r*Math.sin(g*Math.PI/180)];
+
+/* ---------- papel de regalo ---------- */
+function papel(tipo, A, B){
+  const b = B.replace('#','%23');
+  switch (tipo) {
+    case 'rayas':  return `repeating-linear-gradient(-45deg,${A} 0 9px,${B} 9px 13px)`;
+    case 'puntos': return `radial-gradient(${B} 0 2.3px,transparent 2.8px) 0 0/14px 14px,radial-gradient(${B} 0 2.3px,transparent 2.8px) 7px 7px/14px 14px,${A}`;
+    case 'cuadros':return `linear-gradient(90deg,${B}70 50%,transparent 0) 0 0/16px 16px,linear-gradient(${B}70 50%,transparent 0) 0 0/16px 16px,${A}`;
+    case 'zigzag': return `linear-gradient(135deg,${B} 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(225deg,${B} 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(315deg,${B} 25%,transparent 25%) 0 0/18px 18px,linear-gradient(45deg,${B} 25%,transparent 25%) 0 0/18px 18px,${A}`;
+    case 'rombos': return `repeating-linear-gradient(45deg,transparent 0 10px,${B}aa 10px 12px),repeating-linear-gradient(-45deg,transparent 0 10px,${B}aa 10px 12px),${A}`;
+    case 'cordel': return `radial-gradient(${B} 0 1.4px,transparent 1.9px) 0 0/12px 12px,radial-gradient(${B}aa 0 1px,transparent 1.4px) 6px 6px/12px 12px,${A}`;
+    case 'dorado': return `radial-gradient(${B} 0 1.3px,transparent 1.8px) 0 0/16px 16px,radial-gradient(${B} 0 1.3px,transparent 1.8px) 8px 8px/16px 16px,${A}`;
+    case 'estrellas':
+    default:
+      return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M7 2l1.4 3.4 3.6.3-2.8 2.3.9 3.5L7 9.6 3.9 11.5l.9-3.5L2 5.7l3.6-.3z' fill='${b}'/%3E%3Cpath d='M20 15l1 2.4 2.6.2-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.2z' fill='${b}' fill-opacity='.75'/%3E%3C/svg%3E") 0 0/26px 26px,${A}`;
+  }
+}
+
+/* ---------- dibujitos (48×48) ---------- */
+const DIB = {
+  estrella: () => [['a','M24 4.5 29.2 17.6 43 18.4 32.3 27.3 35.9 41 24 33.4 12.1 41 15.7 27.3 5 18.4 18.8 17.6Z']],
+  corazon: () => [['a','M24 41C13 33.5 5.5 27 6.5 17.5 7.3 10.5 14.8 7.8 19.6 11.6 21.6 13.2 23.1 15.3 24 17.4 24.9 15.3 26.4 13.2 28.4 11.6 33.2 7.8 40.7 10.5 41.5 17.5 42.5 27 35 33.5 24 41Z']],
+  taza: () => [
+    ['s','M33 22.5C39.5 22 41.5 25 41 28.5 40.5 32 37.5 34 33 33.8'],
+    ['a','M11 19H33V34C33 39.5 29.5 43 24.5 43H19.5C14.5 43 11 39.5 11 34Z'],
+    ['b','M13 21.5H31V24.5H13Z'],
+    ['s','M18.5 15C16.5 12 20.5 10 18.5 6.5'],
+    ['s','M25.5 15C23.5 12 27.5 10 25.5 6.5'],
+  ],
+  campana: () => [
+    ['a','M24 7C31 7 34.5 12.5 34.5 20 34.5 28 36.5 32.5 40.5 36H7.5C11.5 32.5 13.5 28 13.5 20 13.5 12.5 17 7 24 7Z'],
+    ['c','M19.5 37.5A4.5 4.5 0 0 0 28.5 37.5Z'],
+    ['c','M24 6.5C19 1.5 14.5 3 16 6.2 17 8 21 7.5 24 6.5ZM24 6.5C29 1.5 33.5 3 32 6.2 31 8 27 7.5 24 6.5Z'],
+  ],
+  esfera: () => [
+    ['s','M24 10C21.5 10 21.5 5 24 5 26.5 5 26.5 10 24 10'],
+    ['a',circ(24,28,14)],
+    ['c','M20.5 10H27.5V15.5H20.5Z'],
+    ['b','M11.2 24.5C18 27.5 30 27.5 36.8 24.5L37.8 29C30 32 18 32 10.2 29Z'],
+  ],
+  regalo: () => [
+    ['a','M10 22H38V42H10Z'], ['a','M8 16H40V22H8Z'],
+    ['b','M22.3 16H25.7V42H22.3Z'],
+    ['c','M24 16C19 7.5 12 9.5 14.5 13.5 16 15.8 20 16 24 16ZM24 16C29 7.5 36 9.5 33.5 13.5 32 15.8 28 16 24 16Z'],
+  ],
+  sobre: () => [
+    ['a','M6 13H42V37H6Z'],
+    ['c','M6 13L24 27 42 13Z'],
+    ['s','M6 37L19 25M42 37L29 25'],
+    ['b','M24 31.5C21 29.5 19.3 27.9 19.5 26.1 19.7 24.5 21.6 23.9 22.8 25 23.4 25.5 23.8 26 24 26.5 24.2 26 24.6 25.5 25.2 25 26.4 23.9 28.3 24.5 28.5 26.1 28.7 27.9 27 29.5 24 31.5Z'],
+  ],
+  arbol: () => [
+    ['a','M24 4 33 16H28.5L37 27H31.5L40.5 38H7.5L16.5 27H11L19.5 16H15Z'],
+    ['c','M21.5 38H26.5V44H21.5Z'],
+    ['b',circ(20,22,1.6)+circ(28,30,1.6)+circ(18,33,1.6)+circ(26.5,19.5,1.3)],
+  ],
+  vela: () => [
+    ['a','M18 22H30V42H18Z'],
+    ['b','M24 6C28.5 11 29 15.5 26.6 18 25.1 19.5 22.9 19.5 21.4 18 19 15.5 19.5 11 24 6Z'],
+    ['s','M24 18.5V22'],
+    ['c','M12 42H36C36 44.5 34.5 46 32 46H16C13.5 46 12 44.5 12 42Z'],
+  ],
+  luna: () => [
+    ['a','M31 6.5C20.5 7 12 15.5 12 26 12 36.5 20.5 43.5 30.5 43.2 35.3 43 39.6 41 42.3 37.6 40.3 38.4 38 38.8 35.6 38.8 26.5 38.8 19.3 31.6 19.3 22.6 19.3 15.4 24.2 9.2 31 6.5Z'],
+    ['c','M38 8l1.3 2.9 2.9 1.3-2.9 1.3L38 16.4l-1.3-2.9-2.9-1.3 2.9-1.3Z'],
+    ['c','M41.5 22.5l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9Z'],
+  ],
+  sol: () => {
+    let r = '';
+    for (let i = 0; i < 12; i++) { const g = -90 + i*30; r += poli([polar(24,24,12,g-9), polar(24,24,21.5,g), polar(24,24,12,g+9)]); }
+    return [['c', r], ['a', circ(24,24,10)]];
+  },
+  corona: () => [
+    ['a','M8 37 10 15 17.5 25 24 10 30.5 25 38 15 40 37Z'],
+    ['c','M8 37H40V42H8Z'],
+    ['c',circ(10,13.5,2.2)+circ(24,8.5,2.2)+circ(38,13.5,2.2)],
+    ['b',circ(16,31.5,2.2)+circ(24,30.5,2.4)+circ(32,31.5,2.2)],
+  ],
+  nochebuena: () => {
+    const out = [];
+    for (let i = 0; i < 4; i++) out.push(['c','M24 24C19 17 20 8 24 2 28 8 29 17 24 24Z', 45 + i*90]);
+    for (let i = 0; i < 6; i++) out.push(['a','M24 24C20.5 18 21 11 24 4.5 27 11 27.5 18 24 24Z', i*60]);
+    for (let i = 0; i < 6; i++) out.push(['a','M24 24C22 19.5 22.3 15 24 10.5 25.7 15 26 19.5 24 24Z', 30 + i*60]);
+    let dots = ''; for (let i = 0; i < 5; i++) { const p = polar(24,24,2.4,-90 + i*72); dots += circ(p[0],p[1],1.25); }
+    out.push(['b', dots]);
+    return out;
+  },
+  pinata: () => {
+    const cx = 24, cy = 25;
+    let conos = '', puntas = '';
+    for (let i = 0; i < 7; i++) {
+      const g = -90 + i*360/7, u = [Math.cos(g*Math.PI/180), Math.sin(g*Math.PI/180)], v = [-u[1], u[0]];
+      const B = [cx+7*u[0], cy+7*u[1]], T = [cx+21*u[0], cy+21*u[1]];
+      conos += poli([[B[0]+4.4*v[0], B[1]+4.4*v[1]], T, [B[0]-4.4*v[0], B[1]-4.4*v[1]]]);
+      const Q = [cx+16.6*u[0], cy+16.6*u[1]], w = 4.4*(21-16.6)/14;
+      puntas += poli([[Q[0]+w*v[0], Q[1]+w*v[1]], T, [Q[0]-w*v[0], Q[1]-w*v[1]]]);
+    }
+    return [['a', conos], ['a', circ(cx,cy,9)], ['b', puntas]];
+  },
+};
+function dibujo(nombre, clase = 'dib'){
+  const partes = (DIB[nombre] || DIB.estrella)();
+  return `<svg class="${clase}" viewBox="0 0 48 48" aria-hidden="true">` +
+    partes.map(([rol, d, giro]) => `<path class="${rol}" d="${d}"${giro !== undefined ? ` transform="rotate(${giro} 24 24)"` : ''}/>`).join('') +
+    '</svg>';
+}
+const MONO = '<svg class="mono" viewBox="0 0 60 42" aria-hidden="true">' +
+  '<path class="lazo" d="M28 21L18.5 38.5 23.5 37.2 26.5 41.5 31 23Z"/>' +
+  '<path class="lazo" d="M32 21L41.5 38.5 36.5 37.2 33.5 41.5 29 23Z"/>' +
+  '<path class="lazo" d="M30 20C22 7 7 5 6 14 5 23 20 25 30 20Z"/>' +
+  '<path class="lazo" d="M30 20C38 7 53 5 54 14 55 23 40 25 30 20Z"/>' +
+  '<path class="hueco-lazo" d="M29 19.5C23 12 13.5 11 12.5 15 12 18.5 20 20.5 29 19.5Z"/>' +
+  '<path class="hueco-lazo" d="M31 19.5C37 12 46.5 11 47.5 15 48 18.5 40 20.5 31 19.5Z"/>' +
+  '<path class="lazo" d="M24.5 20.5a5.5 5 0 1 0 11 0a5.5 5 0 1 0 -11 0Z"/>' +
+  '<path class="brillo" d="M26.5 18.5C27.5 16.8 30 16.3 32 17 30 17.3 28.3 18 27.4 19.6Z"/>' +
+  '</svg>';
+const SEDA = '<svg class="seda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path class="s1" d="M0 40V18L8 10 15 19 24 6 31 17 40 9 47 20 55 8 63 18 72 7 80 17 88 9 100 20V40Z"/>' +
+  '<path class="s2" d="M0 40V26L10 16 18 27 28 14 37 26 46 15 56 27 66 16 75 26 85 15 93 25 100 18V40Z"/>' +
+  '<path class="s3" d="M0 40V32L12 24 22 33 34 23 45 33 57 24 68 33 80 25 90 33 100 27V40Z"/>' +
+  '</svg>';
+
+/* ---------- papel picado ---------- */
+const COLORES_PICADO = ['#e5427f','#f3b63b','#35a77b','#8a5bc2','#f07a38','#2fa8b9'];
+const BANDERA = (() => {
+  let d = 'M0 0H60V62';
+  for (let k = 1; k <= 24; k++) d += `L${(60 - 2.5*k).toFixed(1)} ${k % 2 ? 67 : 62}`;
+  return d + 'Z';
+})();
+const MOTIVOS = (() => {
+  let arriba = '', abajo = '';
+  for (const x of [10,20,30,40,50]) arriba += `M${x} 6L${x+2.6} 9.5L${x} 13L${x-2.6} 9.5Z`;
+  for (const x of [10,20,30,40,50]) abajo += circ(x,55,2);
+  const cx = 30, cy = 33, m = [];
+  let e = []; for (let k = 0; k < 16; k++) e.push(polar(cx,cy,k % 2 ? 6.2 : 14.5,-90 + k*22.5));
+  m.push(poli(e) + circ(cx,cy,2.6));
+  let f = ''; for (let k = 0; k < 6; k++) { const g = -90 + k*60, u = polar(0,0,1,g), v = [-u[1],u[0]];
+    f += poli([[cx+4.2*u[0],cy+4.2*u[1]],[cx+9.5*u[0]+3.3*v[0],cy+9.5*u[1]+3.3*v[1]],[cx+15*u[0],cy+15*u[1]],[cx+9.5*u[0]-3.3*v[0],cy+9.5*u[1]-3.3*v[1]]]); }
+  m.push(f + circ(cx,cy,2.4));
+  m.push('M30 45C23.5 40.5 18.5 36.5 19 30.5 19.5 26 24 24.2 27 26.6 28.3 27.6 29.3 29 30 30.4 30.7 29 31.7 27.6 33 26.6 36 24.2 40.5 26 41 30.5 41.5 36.5 36.5 40.5 30 45Z' + circ(14,22,1.8) + circ(46,22,1.8) + circ(14,44,1.8) + circ(46,44,1.8));
+  let l = ''; for (const x of [21,30,39]) for (const y of [24,33,42]) l += `M${x} ${y-4.2}L${x+3.6} ${y}L${x} ${y+4.2}L${x-3.6} ${y}Z`;
+  m.push(l);
+  let n8 = ''; for (let k = 0; k < 8; k++) { const g = -90 + k*45, u = polar(0,0,1,g), v = [-u[1],u[0]];
+    n8 += poli([[cx+3.6*u[0],cy+3.6*u[1]],[cx+9*u[0]+2.2*v[0],cy+9*u[1]+2.2*v[1]],[cx+14.5*u[0],cy+14.5*u[1]],[cx+9*u[0]-2.2*v[0],cy+9*u[1]-2.2*v[1]]]); }
+  m.push(n8 + circ(cx,cy,1.8));
+  return m.map(x => arriba + x + abajo);
+})();
+function dibujarPicado(){
+  const cont = $('#picado'), W = cont.clientWidth;
+  if (!W) return;
+  const n = Math.max(5, Math.min(12, Math.round(W / 82)));
+  const hueco = W / n, fw = Math.min(66, hueco * .84), s = fw / 60, fh = 68 * s;
+  const sag = Math.min(34, W * .05), top = 10;
+  const H = Math.ceil(top + sag + fh + 10);
+  const y = x => top + sag * 4 * (x / W) * (1 - x / W);
+  const dy = x => sag * 4 * (1 - 2 * x / W) / W;
+  let g = '';
+  for (let i = 0; i < n; i++) {
+    const x = (i + .5) * hueco, ang = Math.atan(dy(x)) * 180 / Math.PI;
+    g += `<g transform="translate(${x.toFixed(1)} ${(y(x) - 1.5).toFixed(1)}) rotate(${ang.toFixed(2)}) scale(${s.toFixed(3)}) translate(-30 0)">` +
+         `<path d="${BANDERA}${MOTIVOS[i % MOTIVOS.length]}" fill="${COLORES_PICADO[i % COLORES_PICADO.length]}" fill-opacity=".94" fill-rule="evenodd"/></g>`;
+  }
+  cont.style.height = H + 'px';
+  cont.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}` +
+    `<path d="M0 ${top}Q${W/2} ${top + 2*sag} ${W} ${top}" fill="none" stroke="#eadfc8" stroke-opacity=".6" stroke-width="1.3"/></svg>`;
+}
+function dibujarCielo(){
+  const W = innerWidth, H = Math.max(760, innerHeight), r = azar(11), s = [];
+  for (let i = 0; i < 80; i++) {
+    const big = r() < .12;
+    s.push(`${(r()*W)|0}px ${(r()*H*.95)|0}px 0 ${big ? 1.1 : .35}px rgba(255,244,220,${(.25 + r()*.6).toFixed(2)})`);
+  }
+  $('#cielo').style.boxShadow = s.join(',');
+}
+
+/* ---------- fechas y guardado ---------- */
+const params = new URLSearchParams(location.search);
+const PRUEBA = params.has('probar');
+const CLAVE = 'nuestro-diciembre-' + CONFIG.anio;
+let abiertos = new Set();
+try {
+  if (params.has('reiniciar')) localStorage.removeItem(CLAVE);
+  if (!PRUEBA) abiertos = new Set(JSON.parse(localStorage.getItem(CLAVE) || '[]'));
+} catch (e) {}
+function guardar(){
+  if (PRUEBA) return;
+  try { localStorage.setItem(CLAVE, JSON.stringify([...abiertos])); } catch (e) {}
+}
+const disponible = n => PRUEBA || new Date() >= new Date(CONFIG.anio, 11, n);
+function diaDeHoy(){
+  const h = new Date();
+  return (h.getFullYear() === CONFIG.anio && h.getMonth() === 11) ? h.getDate() : 0;
+}
+
+/* ---------- regalos ---------- */
+const pila = $('#pila');
+function crearRegalo(n){
+  const [pap, A, B, liston, cruz, dib] = REGALOS[n];
+  const tam = TAM[n] || 'n';
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = `regalo t-${tam}`;
+  el.dataset.dia = n;
+  el.style.gridArea = 'd' + n;
+  const izq = tam === 'b' ? 4 : [0,6,10,3,8][n % 5];
+  const der = tam === 'b' ? 4 : [8,0,4,10,2][(n * 3) % 5];
+  el.style.setProperty('--l', izq + '%');
+  el.style.setProperty('--r', der + '%');
+  if (TOPE[n]) el.style.setProperty('--t', TOPE[n] + '%');
+  el.style.setProperty('--papel', papel(pap, A, B));
+  el.style.setProperty('--liston', liston);
+  if (pap === 'cordel') el.style.setProperty('--liston-bg', `repeating-linear-gradient(0deg,${liston} 0 3px,#f3ead8 3px 6px)`);
+  for (const [k, v] of Object.entries(PALETA[dib] || {})) el.style.setProperty('--' + k, v);
+  el.style.setProperty('--s1', SEDAS[n % 6]);
+  el.style.setProperty('--s2', SEDAS[(n + 1) % 6]);
+  el.style.setProperty('--s3', SEDAS[(n + 2) % 6]);
+  el.style.setProperty('--el', tam === 'b' ? '8%' : (n % 2 ? '7%' : '54%'));
+  el.style.setProperty('--eg', ((n % 2 ? -1 : 1) * (5 + (n % 4) * 2)) + 'deg');
+  el.innerHTML =
+    `<span class="caja">` +
+      `<span class="dentro">${SEDA}${dibujo(dib)}<span class="labio"></span></span>` +
+      `<span class="papel izq">${cruz ? '<span class="ch"></span>' : ''}<span class="cv"></span></span>` +
+      `<span class="papel der">${cruz ? '<span class="ch"></span>' : ''}<span class="cv"></span></span>` +
+      `<span class="grieta"></span>` +
+      `<span class="tapa"><span class="cv"></span>${MONO}</span>` +
+      `<span class="etiqueta" aria-hidden="true"><b>${n}</b></span>` +
+    `</span>`;
+  el.addEventListener('click', () => tocar(n, el));
+  return el;
+}
+for (let n = 1; n <= 24; n++) pila.appendChild(crearRegalo(n));
+
+function refrescar(){
+  const hoy = diaDeHoy();
+  pila.querySelectorAll('.regalo').forEach(r => {
+    const n = +r.dataset.dia, lista = disponible(n), abierto = abiertos.has(n);
+    r.classList.toggle('lista', lista);
+    r.classList.toggle('hoy', !PRUEBA && n === hoy);
+    r.classList.toggle('abierta', abierto);
+    r.setAttribute('aria-label', `Regalo ${n}` +
+      (abierto ? ', ya abierto' : lista ? (n === hoy ? ', el de hoy' : ', se puede abrir') : `, se abre el ${n} de diciembre`));
+  });
+  estado();
+}
+function estado(){
+  const el = $('#estado');
+  if (PRUEBA) { el.textContent = 'Modo prueba: todos los regalos se pueden abrir.'; return; }
+  const ahora = new Date(), inicio = new Date(CONFIG.anio, 11, 1);
+  if (ahora < inicio) {
+    const manana = new Date(ahora); manana.setDate(ahora.getDate() + 1);
+    el.textContent = manana >= inicio ? 'El primer regalo se abre mañana.' : 'El primer regalo se abre el 1 de diciembre.';
+    return;
+  }
+  const d = diaDeHoy();
+  if (d >= 1 && d <= 24) {
+    if (!abiertos.has(d)) el.textContent = `Hoy toca el regalo ${d}.`;
+    else if (d < 24) el.textContent = `Ya abriste el de hoy. Mañana toca el ${d + 1}.`;
+    else el.textContent = 'Feliz Nochebuena.';
+  } else el.textContent = 'Feliz Navidad.';
+}
+
+let avisoT;
+function avisar(txt){
+  const a = $('#aviso');
+  a.textContent = txt;
+  a.classList.add('visible');
+  clearTimeout(avisoT);
+  avisoT = setTimeout(() => a.classList.remove('visible'), 2400);
+}
+
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ultimoRegalo = null;
+function tocar(n, reg){
+  if (!disponible(n)) {
+    reg.classList.remove('nop'); void reg.offsetWidth; reg.classList.add('nop');
+    avisar(`Todavía no: este se abre el ${n} de diciembre.`);
+    return;
+  }
+  ultimoRegalo = reg;
+  if (abiertos.has(n)) { mostrar(n); return; }
+  abiertos.add(n);
+  guardar();
+  reg.classList.add('abriendo');
+  setTimeout(() => reg.classList.remove('abriendo'), 1300);
+  refrescar();
+  setTimeout(() => mostrar(n), sinMovimiento ? 0 : 950);
+}
+
+/* ---------- tarjetas ---------- */
+function tarjeta(n){
+  const d = DIAS[n - 1] || { tipo: 'nota', texto: '' };
+  const fecha = `${n} de diciembre de ${CONFIG.anio}`;
+  const fechaCuaderno = (CONFIG.lugar ? `${CONFIG.lugar}, a ` : '') + fecha + '.';
+  if (d.tipo === 'pregunta') return `
+    <article class="cuaderno papel-hoja" data-borde="roto">
+      <p class="fecha">${esc(fechaCuaderno)}</p>
+      <h2 class="rojo">Pregunta del día</h2>
+      <p class="texto">${esc(d.texto)}</p>
+      <p class="respuesta">Respuesta: <span></span></p>
+      <p class="lapiz">(me la dices en persona)</p>
+    </article>`;
+  if (d.tipo === 'plan') return `
+    <article class="boleto papel-hoja">
+      <div class="boleto-cuerpo">
+        <p class="b-titulo">Boleto para dos</p>
+        <p class="b-sub">Válido solo para ti y para mí</p>
+        <p class="b-campo">Fecha: <span class="mano">${n} de diciembre</span></p>
+        <p class="b-campo">Plan:</p>
+        <p class="b-texto">${esc(d.texto)}</p>
+      </div>
+      <div class="boleto-talon"><span>Nº</span><b>${String(n).padStart(2,'0')}</b></div>
+    </article>`;
+  if (d.tipo === 'vale') {
+    const p = Object.assign({ fondo: FONDOS[d.dibujo] || '#e9d9b8' }, PALETA[d.dibujo] || PALETA.corazon);
+    if (OSCUROS.includes(d.dibujo)) p.numc = '#f3ead4';
+    const vars = Object.entries(p).map(([k,v]) => `--${k}:${v}`).join(';');
+    return `
+    <article class="loteria papel-hoja" style="${vars}">
+      <div class="l-marco">
+        <span class="l-num">${n}</span>
+        <div class="l-dibujo">${dibujo(d.dibujo)}</div>
+        <p class="l-nombre">${esc(d.carta || '')}</p>
+      </div>
+      <p class="l-vale">${esc(d.texto)}</p>
+    </article>`;
+  }
+  if (d.tipo === 'carta') return `
+    <div class="carta-envoltura">
+      ${dibujo('nochebuena','flor')}
+      <article class="carta-final papel-hoja" data-borde="orilla">
+        <p class="fecha">Nochebuena, ${CONFIG.anio}</p>
+        ${(d.parrafos || []).map(t => `<p>${esc(t.replace('{para}', CONFIG.para))}</p>`).join('')}
+        <p class="firma">${esc(CONFIG.firma)}</p>
+        ${d.posdata ? `<p class="pd">${esc(d.posdata)}</p>` : ''}
+      </article>
+    </div>`;
+  return `
+    <article class="cuaderno papel-hoja" data-borde="roto">
+      <p class="fecha">${esc(fechaCuaderno)}</p>
+      <p class="texto">${esc(d.texto)}</p>
+      <p class="firma">${esc(CONFIG.firma)}</p>
+    </article>`;
+}
+function bordeRoto(seed){
+  const r = azar(seed * 97 + 3), pts = [];
+  for (let x = 0; x <= 100; x += 2.5) pts.push(`${x}% ${(1 + r() * 5).toFixed(1)}px`);
+  return `polygon(${pts.join(',')},100% 100%,0 100%)`;
+}
+function orillas(seed){
+  const r = azar(seed * 31 + 7), a = () => (r() * 2.6).toFixed(1), pts = [];
+  for (let x = 0; x <= 100; x += 4) pts.push(`${x}% ${a()}px`);
+  for (let y = 4; y <= 100; y += 4) pts.push(`calc(100% - ${a()}px) ${y}%`);
+  for (let x = 96; x >= 0; x -= 4) pts.push(`${x}% calc(100% - ${a()}px)`);
+  for (let y = 96; y > 0; y -= 4) pts.push(`${a()}px ${y}%`);
+  return `polygon(${pts.join(',')})`;
+}
+
+const velo = $('#velo'), pieza = $('#pieza'), btnCerrar = $('#cerrar');
+function mostrar(n){
+  pieza.innerHTML = tarjeta(n);
+  pieza.style.setProperty('--giro', ((((n * 53) % 5) - 2) * .7) + 'deg');
+  const hoja = pieza.querySelector('.papel-hoja');
+  if (hoja && hoja.dataset.borde === 'roto') hoja.style.clipPath = bordeRoto(n);
+  if (hoja && hoja.dataset.borde === 'orilla') hoja.style.clipPath = orillas(n);
+  velo.hidden = false;
+  velo.scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => velo.classList.add('visible')));
+  document.documentElement.style.overflow = 'hidden';
+  btnCerrar.focus({ preventScroll: true });
+  if ((DIAS[n - 1] || {}).tipo === 'carta') confeti();
+}
+function cerrar(){
+  if (velo.hidden) return;
+  velo.classList.remove('visible');
+  document.documentElement.style.overflow = '';
+  setTimeout(() => { velo.hidden = true; pieza.innerHTML = ''; $('#confeti').innerHTML = ''; }, 300);
+  if (ultimoRegalo) ultimoRegalo.focus({ preventScroll: true });
+}
+btnCerrar.addEventListener('click', cerrar);
+velo.addEventListener('click', e => { if (!e.target.closest('.pieza')) cerrar(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+function confeti(){
+  if (sinMovimiento) return;
+  const c = $('#confeti'), r = azar(Date.now() % 100000), col = COLORES_PICADO.concat(['#efe3cc']);
+  let h = '';
+  for (let i = 0; i < 46; i++) {
+    h += `<i style="left:${(r()*100).toFixed(1)}%;background:${col[i % col.length]};` +
+         `--d:${(3 + r()*2.6).toFixed(2)}s;--r:${(r()*1.6).toFixed(2)}s;--x:${((r()-.5)*160)|0}px;--g:${((r()-.5)*900)|0}deg;` +
+         `transform:rotate(${(r()*180)|0}deg)"></i>`;
+  }
+  c.innerHTML = h;
+}
+
+/* ---------- arranque ---------- */
+$('#firma-pie').textContent = CONFIG.firma;
+if (PRUEBA) $('#aviso-prueba').hidden = false;
+pila.classList.add('sin-anim');
+refrescar();
+requestAnimationFrame(() => requestAnimationFrame(() => pila.classList.remove('sin-anim')));
+dibujarPicado();
+dibujarCielo();
+let anchoAnterior = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === anchoAnterior) return;
+  anchoAnterior = innerWidth;
+  dibujarPicado(); dibujarCielo();
+});
+if (document.fonts) document.fonts.ready.then(dibujarPicado);
+setInterval(refrescar, 60000);
+</script>
+</body>
+</html>
